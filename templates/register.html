@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Apply Now — {{ school.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">Apply Now</li>
+      </ol>
+    </nav>
+    <h1>Student Registration</h1>
+    <p style="color:rgba(255,255,255,0.75);max-width:480px;font-size:1rem;">Complete the form below to apply for admission to {{ school.name }}.</p>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              {% if msg == 'success' %}
+              <div class="success-banner mb-4">
+                <i class="bi bi-check-circle-fill"></i>
+                <div>
+                  <h5>Application Submitted Successfully!</h5>
+                  <p>Thank you! Our admissions team will contact you within 3–5 business days at the phone number or email you provided.</p>
+                </div>
+              </div>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+          <div class="form-header">
+            <div class="d-flex align-items-center gap-3">
+              <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo"
+                style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);"/>
+              <div>
+                <h3>Admission Application Form</h3>
+                <p>Academic Year 2026 — All fields marked * are required</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-body">
+            <form method="POST" action="{{ url_for('register') }}" novalidate>
+
+              <!-- Student Information -->
+              <div class="step-label">Student Information</div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name of Student *</label>
+                  <input type="text" class="form-control" name="student_name" required/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Date of Birth *</label>
+                  <input type="date" class="form-control" name="dob" required/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Gender *</label>
+                  <select class="form-select" name="gender" required>
+                    <option value="" disabled selected>Select gender</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Previous School (Optional)</label>
+                  <input type="text" class="form-control" name="previous_school"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Applying For *</label>
+                  <select class="form-select" name="school_type" required>
+                    <option value="" disabled selected>Select entry level &amp; type</option>
+                    <option value="S.1 Boarding">S.1 — Boarding</option>
+                    <option value="S.1 Day">S.1 — Day</option>
+                  </select>
+                </div>
+              </div>
+
+              <hr style="border-color:var(--border);margin:24px 0;"/>
+
+              <!-- Parent / Guardian Information -->
+              <div class="step-label">Parent / Guardian Information</div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Parent / Guardian Full Name *</label>
+                  <input type="text" class="form-control" name="parent_name" required/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Contact Phone Number *</label>
+                  <input type="tel" class="form-control" name="contact_phone"  required/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Email Address *</label>
+                  <input type="email" class="form-control" name="contact_email" placeholder="parent@gmail.com" required/>
+                </div>
+              </div>
+
+              <hr style="border-color:var(--border);margin:24px 0;"/>
+
+              <button type="submit" class="btn-school-primary w-100 py-3 justify-content-center">
+                <i class="bi bi-send-fill me-2"></i>Submit Application
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

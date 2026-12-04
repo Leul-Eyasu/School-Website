@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — {{ school.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">Contact Us</li>
+      </ol>
+    </nav>
+    <h1>Get In Touch</h1>
+    <p style="color:rgba(255,255,255,0.75);max-width:480px;font-size:1rem;">Have questions about admissions, fees, or school life? We're here to help.</p>
+  </div>
+</section>
+
+<section class="py-5 section-light">
+  <div class="container py-4">
+    <div class="row g-5">
+
+      <!-- Contact Form -->
+      <div class="col-lg-7 animate-on-scroll">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              {% if msg == 'contact_success' %}
+              <div class="success-banner mb-4">
+                <i class="bi bi-check-circle-fill"></i>
+                <div>
+                  <h5>Message Sent!</h5>
+                  <p>Thank you for reaching out. Our team will respond within 24–48 hours.</p>
+                </div>
+              </div>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+          <div class="form-header">
+            <h3>Send Us a Message</h3>
+            <p>Fill in the form and we'll get back to you as soon as possible.</p>
+          </div>
+          <div class="form-body">
+            <form method="POST" action="{{ url_for('contact') }}">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Your Full Name *</label>
+                  <input type="text" class="form-control" name="name" placeholder="Enter name.." required/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" name="phone" placeholder="Enter Phone number.." />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Email Address *</label>
+                  <input type="email" class="form-control" name="email" placeholder="yourname@gmail.com" required/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Subject *</label>
+                  <select class="form-select" name="subject" required>
+                    <option value="" disabled selected>Select a subject</option>
+                    <option>Admissions Enquiry</option>
+                    <option>Fees &amp; Payment</option>
+                    <option>Boarding Arrangements</option>
+                    <option>Academic Programmes</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message *</label>
+                  <textarea class="form-control" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-school-primary w-100 py-3 justify-content-center">
+                    <i class="bi bi-send-fill me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info Card -->
+      <div class="col-lg-5 animate-on-scroll">
+        <div class="contact-info-card ">
+          <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--green-dark);margin-bottom:24px;">Contact Information</h5>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <h6>Phone Numbers</h6>
+              <p>{{ school.phone_main }} (Main)<br/>{{ school.phone_admissions }} (Admissions)</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <h6>Email Addresses</h6>
+              <p>{{ school.email_main }}<br/>{{ school.email_admissions }}</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <h6>Office Hours</h6>
+              <p>{{ school.office_hours }}<br/>{{ school.saturday_hours }}</p>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

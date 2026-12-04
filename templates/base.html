@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}{{ school.name }}{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Top Info Bar -->
+<div class="top-bar d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex gap-4">
+      <span><i class="bi bi-telephone-fill me-1"></i>{{ school.phone_main }}</span>
+      <span><i class="bi bi-envelope-fill me-1"></i>{{ school.email_main }}</span>
+    </div>
+    <div class="d-flex gap-3">
+      <a href="{{ school.facebook }}"><i class="bi bi-facebook"></i></a>
+      <a href="{{ school.twitter }}"><i class="bi bi-twitter-x"></i></a>
+      <a href="{{ school.instagram }}"><i class="bi bi-instagram"></i></a>
+      <a href="{{ school.telegram }}"><i class="bi bi-telegram"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="School Logo" class="nav-logo"/>
+      <div class="brand-text">
+        <span class="brand-name">{{school.name}}</span>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-1 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'students' %}active{% endif %}" href="{{ url_for('students') }}">Students</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'events' %}active{% endif %}" href="{{ url_for('events') }}">Events</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn-school-primary" href="{{ url_for('register') }}">
+            <i class="bi bi-pencil-square me-1"></i>Apply Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" style="width:46px;height:46px;border-radius:50%;object-fit:cover;"/>
+            <div>
+              <div class="footer-brand">{{school.name}}</div>
+            </div>
+          </div>
+          <p class="footer-desc">{{ school.tagline }} Shaping the leaders of tomorrow since {{ school.established }}.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="{{ school.facebook }}" class="footer-social"><i class="bi bi-facebook"></i></a>
+            <a href="{{ school.twitter }}" class="footer-social"><i class="bi bi-twitter-x"></i></a>
+            <a href="{{ school.instagram }}" class="footer-social"><i class="bi bi-instagram"></i></a>
+            <a href="{{ school.telegram }}" class="footer-social"><i class="bi bi-telegram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('events') }}">Events</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-4 col-md-4">
+          <h6 class="footer-heading">Contact Us</h6>
+          <ul class="footer-contact">
+            <li><i class="bi bi-telephone-fill"></i>{{ school.phone_main }}</li>
+            <li><i class="bi bi-envelope-fill"></i>{{ school.email_main }}</li>
+            <li><i class="bi bi-clock-fill"></i>{{ school.office_hours }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container text-center">
+      <p>&copy; 2026 {{ school.name }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

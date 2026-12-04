@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Student Photos — {{ school.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item active">Student Photos</li>
+      </ol>
+    </nav>
+    <h1>Student Photos</h1>
+    <p style="color:rgba(255,255,255,0.75);max-width:480px;font-size:1rem;">Group Members Photos.</p>
+  </div>
+</section>
+
+<section class="py-5 section-light">
+  <div class="container py-4 animate-on-scroll">
+    <div class="mb-5">
+      <div class="row g-4">
+
+        {%
+          set students_list = [
+          {"name":"Leul Eyasu","class":"G-12 S-A","photo_path":'static/images/students/leul.jpg'},
+          {"name":"Bekalu Berhanu","class":"G-12 S-A","photo_path":'static/images/students/bekalu.jpg'},
+          {"name":"Bergesa Yacob","class":"G-12 S-A","photo_path":'static/images/students/bergesa.jpg'},
+          {"name":"Yordanos Adinew","class":"G-12 S-A","photo_path":'static/images/students/yordanos.jpg'},
+          {"name":"Barnabas Abriham","class":"G-12 S-A","photo_path":'static/images/students/barnabas.jpg'},
+          {"name":"Ephraim Tamiru","class":"G-12 S-A","photo_path":'static/images/students/ephraim.jpg'},
+          {"name":"Ephraim Bereket","class":"G-12 S-A","photo_path":'static/images/students/bereket.jpg'},
+          {"name":"Megenich Mulatu","class":"G-12 S-A","photo_path":'static/images/students/megenich.jpg'},
+          {"name":"Beimnet Awol","class":"G-12 S-A","photo_path":'static/images/students/beimnet.jpg'},
+          {"name":"Selamu Molla","class":"G-12 S-A","photo_path":'static/images/students/selamu.jpg'},
+          {"name":"Eyasu Siratu","class":"G-12 S-A","photo_path":'static/images/students/eyasu.jpg'},
+          {"name":"Kalkidan Tekle","class":"G-12 S-A","photo_path":'static/images/students/kalkidan.jpg'},
+          {"name":"Miracle Barnabas","class":"G-12 S-A","photo_path":'static/images/students/miracle.jpg'},
+          {"name":"Dagmawit Addise","class":"G-12 S-A","photo_path":'static/images/students/dagmawit.jpg'},
+          {"name":"Birtukan Deneke","class":"G-12 S-A","photo_path":'static/images/students/birtukan.jpg'},
+          {"name":"Fitsum  Abera","class":"G-12 S-A","photo_path":'static/images/students/fistum.jpg'},
+          {"name":"Rediet Desalegn","class":"G-12 S-A","photo_path":'static/images/students/redietdesalegn.jpg'},
+          {"name":"Mekdes Korma","class":"G-12 S-A","photo_path":'static/images/students/mekdes.jpg'},
+          {"name":"Tsedal Muluneh","class":"G-12 S-A","photo_path":'static/images/students/tsedal.jpg'},
+          {"name":"Teketel Mesfin","class":"G-12 S-A","photo_path":'static/images/students/teketel.jpg'},
+          {"name":"Ashenafi Yohannis","class":"G-12 S-A","photo_path":'static/images/students/ashenafi.jpg'},
+          {"name":"Tesfatsion Hailu","class":"G-12 S-A","photo_path":'static/images/students/tesfatsion.jpg'},
+          {"name":"Aschalew Abebe","class":"G-12 S-A","photo_path":'static/images/students/aschalew.jpg'},
+          {"name":"Melkamu Jemal","class":"G-12 S-A","photo_path":'static/images/students/melkamu.jpg'},
+          {"name":"Muluken Tadiwos","class":"G-12 S-A","photo_path":'static/images/students/muluken.jpg'},
+          {"name":"Yoseph Ermias","class":"G-12 S-A","photo_path":'static/images/students/yoseph.jpg'},
+          {"name":"Rediet Melese","class":"G-12 S-A","photo_path":'static/images/students/redietmelese.jpg'},
+          ]
+        %}
+
+        {% for student in students_list %}
+        <div class="col-6 col-lg-3 col-md-4">
+          <div class="staff-card">
+            <img src="{{student.photo_path}}"
+                alt={{student.name}}
+                style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--border);display:block;margin:20px auto 0;"/>
+            <div class="staff-info">
+              <h6>{{student.name}}</h6>
+              <div class="role">{{student.class}}</div>
+            </div>
+          </div>
+        </div>     
+        {% endfor %}
+            
+
+        {# Add more students here following the same pattern #}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

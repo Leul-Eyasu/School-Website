@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% block title %}Home — Excellence Boarding High School{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <h1>
+          Inspiring <span>Future Leaders</span><br/>
+          Through Excellence
+        </h1>
+        <p class="mt-3 mb-4">
+          A premier boarding high school where academic brilliance meets discipline,
+          character, and lifelong mentorship. Join a community dedicated to shaping
+          tomorrow's generation.
+        </p>
+        <div class="hero-btns d-flex flex-wrap gap-3">
+          <a href="{{ url_for('register') }}" class="btn-school-gold px-4 py-3">
+            <i class="bi bi-pencil-square me-2"></i>Apply Now
+          </a>
+          <a href="{{ url_for('about') }}" class="btn-outline-school px-4 py-3">
+            <i class="bi bi-play-circle me-2"></i>Learn More
+          </a>
+        </div>
+        <div class="hero-stats d-flex flex-wrap gap-3 mt-5">
+          <div class="stat-pill">
+            <span class="num">600+</span>
+            <span class="lbl">Students</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">95%</span>
+            <span class="lbl">Pass Rate</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">40+</span>
+            <span class="lbl">Staff</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">9+</span>
+            <span class="lbl">Years</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-image-card">
+          <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="School Logo" class="school-logo-hero"/>
+          <h4 class="text-center text-white mb-4" style="font-family:'Playfair Display',serif;font-weight:700;">{{school.name}}</h4>
+          <div class="hero-info-item">
+          </div>
+          <div class="hero-info-item">
+            <i class="bi bi-telephone-fill"></i>
+            {{ school.phone_main }}
+          </div>
+          <div class="hero-info-item">
+            <i class="bi bi-envelope-fill"></i>
+            {{ school.email_main }}
+          </div>
+          <div class="hero-info-item">
+            <i class="bi bi-calendar3"></i>
+            New Term: January 2026
+          </div>
+          <div class="mt-4">
+            <a href="{{ url_for('contact') }}" class="btn-school-gold w-100 justify-content-center py-2">
+              <i class="bi bi-chat-dots me-2"></i>Get In Touch
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Key Features / Highlights -->
+<section class="py-5 mt-2 section-light">
+  <div class="container py-4">
+    <div class="text-center mb-5 animate-on-scroll">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">A School Built for <span style="color:var(--green-mid);">Excellence</span></h2>
+      <div class="divider-gold mx-auto"></div>
+      <p class="text-muted" style="max-width:580px;margin:0 auto;">We provide an environment where every student thrives — academically, socially, and personally.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 animate-on-scroll">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <h5>Academic Excellence</h5>
+          <p>Rigorous curriculum with qualified teachers ensuring outstanding UEE results and university placements.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 animate-on-scroll">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-house-heart-fill"></i></div>
+          <h5>Boarding Life</h5>
+          <p>Safe, comfortable dormitories with 24/7 supervision, nutritious meals, and a family-like environment.</p>
+        </div>
+      </div>
+    
+      <div class="col-lg-4 col-md-6 animate-on-scroll">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-shield-fill-check"></i></div>
+          <h5>Discipline & Mentorship</h5>
+          <p>Strong values, structured routines, and dedicated mentors who guide students beyond the classroom.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Links / CTA Cards -->
+<section class="py-5">
+  <div class="container py-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5 animate-on-scroll">
+        <span class="section-label">Get Started</span>
+        <h2 class="section-title">Ready to Join Our <span style="color:var(--green-mid);">Community?</span></h2>
+        <div class="divider-gold"></div>
+        <p class="text-muted">Take the next step towards a Better education.</p>
+        <div class="d-flex flex-column gap-3 mt-4">
+          <a href="{{ url_for('register') }}" class="btn-school-primary px-4 py-3 rounded-3" style="max-width:260px;">
+            <i class="bi bi-pencil-square me-2"></i>Register Now
+          </a>
+          <a href="{{ url_for('about') }}#staff" class="btn-school-gold px-4 py-3 rounded-3" style="max-width:260px;">
+            <i class="bi bi-people-fill me-2"></i>Meet Our Staff
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn-outline-school px-4 py-3 rounded-3" style="border-color:var(--green-mid);color:var(--green-dark)!important;max-width:260px;">
+            <i class="bi bi-chat-square-text me-2"></i>Contact Us
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-7 animate-on-scroll">
+        <div class="row g-3">
+          <div class="col-12">
+            <div style="background:linear-gradient(135deg,var(--green-dark),var(--green-mid));border-radius:18px;padding:28px;color:#fff;position:relative;overflow:hidden;">
+              <div style="position:absolute;right:-20px;top:-20px;font-size:6rem;opacity:0.07;"><i class="bi bi-book"></i></div>
+              <h4 style="font-family:'Playfair Display',serif;font-weight:700;">2026 Admissions Open</h4>
+              <p style="color:rgba(255,255,255,0.8);margin-bottom:16px;font-size:0.9rem;">Applications for S.1 entry are now being accepted. Secure your child's future today.</p>
+              <a href="{{ url_for('register') }}" class="btn-school-gold" style="font-size:0.85rem;padding:8px 20px;">
+                Apply Online <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:var(--cream);border:1.5px solid rgba(26,92,46,0.12);border-radius:14px;padding:22px;text-align:center;">
+              <i class="bi bi-calendar-event" style="font-size:2rem;color:var(--green-mid);display:block;margin-bottom:10px;"></i>
+              <h6 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--green-dark);">Open Day</h6>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">December 14, 2025<br/>9:00 AM – 3:00 PM</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:var(--cream);border:1.5px solid rgba(26,92,46,0.12);border-radius:14px;padding:22px;text-align:center;">
+              <i class="bi bi-telephone-outbound" style="font-size:2rem;color:var(--green-mid);display:block;margin-bottom:10px;"></i>
+              <h6 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--green-dark);">Call Us Now</h6>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">{{ school.phone_main }}<br/>Mon – Fri</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Announcements Section -->
+<section class="py-5 section-light">
+  <div class="container py-4">
+    <div class="text-center mb-5 animate-on-scroll">
+      <span class="section-label">Stay Informed</span>
+      <h2 class="section-title">News & <span style="color:var(--green-mid);">Announcements</span></h2>
+      <div class="divider-gold mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 animate-on-scroll">
+        <div class="announcement-card">
+          <div class="ann-date"><span class="day">14</span><span class="mon">Dec</span></div>
+          <div class="ann-body">
+            <div class="ann-tag">Event</div>
+            <h6>Annual Open Day 2025</h6>
+            <p>Join us for our annual Open Day. Tour the campus, meet our teachers, and learn about our academic programmes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 animate-on-scroll">
+        <div class="announcement-card">
+          <div class="ann-date"><span class="day">06</span><span class="mon">Jan</span></div>
+          <div class="ann-body">
+            <div class="ann-tag">Academic</div>
+            <h6>New Term Begins — January 2026</h6>
+            <p>Term One 2026 officially starts January 6th. All boarders should report by 2:00 PM on January 5th.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 animate-on-scroll">
+        <div class="announcement-card">
+          <div class="ann-date"><span class="day">30</span><span class="mon">Nov</span></div>
+          <div class="ann-body">
+            <div class="ann-tag">Admissions</div>
+            <h6>S.1 & S.5 Applications Close</h6>
+            <p>Deadline for 2026 intake applications is November 30th. Submit all required documents before the deadline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4 animate-on-scroll">
+      <a href="{{ url_for('events') }}" class="btn-school-primary px-4 py-2">
+        View All Events <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
